@@ -40,8 +40,6 @@
   "ui.music.createHint": "Create an empty private playlist in your Apple Music library. Add songs separately.",
   "ui.music.appendHint": "Check the song, artist and playlist visibility. Anyone with access to the playlist may see the new song.",
   "ui.music.refresh": "Refresh",
-  "ui.music.review": "Review changes",
-  "ui.music.cancel": "Cancel",
   "ui.music.verified": "Verified in your Apple Music library.",
   "ui.music.opened": "Opened in Music.",
   "ui.music.clear": "Clear selection"

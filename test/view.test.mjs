@@ -63,14 +63,15 @@ test('Both languages describe the source, review and recovery. Extra languages m
   assert.deepEqual(Object.keys(zh).sort(), Object.keys(en).sort())
   for (const table of [en,zh]) {
     assert.equal(table['ui.music.source'], 'Apple Music')
-    for (const label of ['review','readOnly','denied','expired','unknown','unavailable','conflict',
+    for (const label of ['clear','readOnly','denied','expired','unknown','unavailable','conflict',
       'isPrivate','isPublic','appendHint','createHint','selectSong','selectPlaylist','verified']) {
       assert.ok(table['ui.music.'+label].trim())
     }
   }
   const {dir,run} = project(t, runtime)
   writeFileSync(join(dir, 'component/locales/fr.json'), JSON.stringify({'view.music.name':'Musique'}))
-  const {coverage} = run(['locales']).locales
+  const {coverage, unused} = run(['locales']).locales
+  assert.deepEqual(unused, [])
   assert.equal(coverage.fr.translated, 1)
   assert.ok(coverage.fr.missing.includes('ui.music.unknown'))
   for (const language of ['en','zh-Hans']) assert.deepEqual(coverage[language].missing, [])

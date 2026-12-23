@@ -40,8 +40,6 @@
   "ui.music.createHint": "在 Apple Music 资料库中新建私密空歌单，歌曲需要另行添加。",
   "ui.music.appendHint": "请核对歌曲、艺人和歌单的公开状态。能查看歌单的人也能看到新增的歌曲。",
   "ui.music.refresh": "刷新",
-  "ui.music.review": "预览更改",
-  "ui.music.cancel": "取消",
   "ui.music.verified": "已在 Apple Music 资料库中核实。",
   "ui.music.opened": "已在“音乐”中打开。",
   "ui.music.clear": "清除选择"
