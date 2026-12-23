@@ -7,10 +7,10 @@ import { fileURLToPath } from 'node:url'
 
 export const cli = process.env.AIDES_COMPONENT_CLI ?? fileURLToPath(new URL('../.aides-tools/cli/index.mts', import.meta.url))
 
-export function project(t, example) {
-  const dir = mkdtempSync(join(tmpdir(), 'component-example-'))
+export function project(t, runtime) {
+  const dir = mkdtempSync(join(tmpdir(), 'music-test-'))
   t.after(() => rmSync(dir, {recursive: true, force: true}))
-  cpSync(example, dir, {recursive: true})
+  cpSync(runtime, join(dir, 'component'), {recursive: true})
   function run(args, expectedStatus = 0) {
     const result = spawnSync(process.execPath, [cli, ...args, '--json'], {cwd: dir, encoding: 'utf8'})
     assert.equal(result.status, expectedStatus, result.stderr || result.stdout)

@@ -1,0 +1,259 @@
+{
+  "resources": [{"id": "apple", "type": "resource"}],
+  "operations": [
+    {
+      "id": "list",
+      "name": "Browse Apple Music library",
+      "input": {
+        "type": "object",
+        "properties": {
+          "kind": {"type": "string", "enum": ["song", "album", "artist", "playlist"]},
+          "offset": {"type": "integer", "minimum": 0, "maximum": 10000},
+          "limit": {"type": "integer", "minimum": 1, "maximum": 25}
+        },
+        "required": ["kind"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type": "string", "minLength": 1, "maxLength": 64},
+                "kind": {"type": "string", "enum": ["song", "album", "artist", "playlist"]},
+                "name": {"type": "string", "minLength": 1, "maxLength": 512},
+                "artist": {"type": "string", "maxLength": 512},
+                "album": {"type": "string", "maxLength": 512},
+                "editable": {"type": "boolean"},
+                "isPublic": {"type": "boolean"}
+              },
+              "required": ["id", "kind", "name", "artist", "album", "editable", "isPublic"],
+              "additionalProperties": false
+            },
+            "maxItems": 25
+          },
+          "hasMore": {"type": "boolean"},
+          "next": {"type": "integer", "minimum": 0, "maximum": 10025}
+        },
+        "required": ["items", "hasMore", "next"],
+        "additionalProperties": false
+      },
+      "effects": ["read", "outbound"],
+      "resources": ["apple"],
+      "availability": ["view"],
+      "execution": {"adapter": "host", "capability": "apple", "version": 1, "profile": {"id": "apple.music"}, "action": "read"}
+    },
+    {
+      "id": "search",
+      "name": "Search Apple Music library",
+      "input": {
+        "type": "object",
+        "properties": {
+          "kind": {"type": "string", "enum": ["song", "album", "artist", "playlist"]},
+          "query": {"type": "string", "minLength": 1, "maxLength": 128},
+          "offset": {"type": "integer", "minimum": 0, "maximum": 10000},
+          "limit": {"type": "integer", "minimum": 1, "maximum": 25}
+        },
+        "required": ["kind", "query"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type": "string", "minLength": 1, "maxLength": 64},
+                "kind": {"type": "string", "enum": ["song", "album", "artist", "playlist"]},
+                "name": {"type": "string", "minLength": 1, "maxLength": 512},
+                "artist": {"type": "string", "maxLength": 512},
+                "album": {"type": "string", "maxLength": 512},
+                "editable": {"type": "boolean"},
+                "isPublic": {"type": "boolean"}
+              },
+              "required": ["id", "kind", "name", "artist", "album", "editable", "isPublic"],
+              "additionalProperties": false
+            },
+            "maxItems": 25
+          },
+          "hasMore": {"type": "boolean"},
+          "next": {"type": "integer", "minimum": 0, "maximum": 10025}
+        },
+        "required": ["items", "hasMore", "next"],
+        "additionalProperties": false
+      },
+      "effects": ["read", "outbound"],
+      "resources": ["apple"],
+      "availability": ["view"],
+      "execution": {"adapter": "host", "capability": "apple", "version": 1, "profile": {"id": "apple.music"}, "action": "read"}
+    },
+    {
+      "id": "get",
+      "name": "Read selected item and its entries",
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "maxLength": 64},
+          "offset": {"type": "integer", "minimum": 0, "maximum": 10000},
+          "limit": {"type": "integer", "minimum": 1, "maximum": 25}
+        },
+        "required": ["id"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "object",
+            "properties": {
+              "id": {"type": "string", "minLength": 1, "maxLength": 64},
+              "kind": {"type": "string", "enum": ["song", "album", "artist", "playlist", "video"]},
+              "name": {"type": "string", "minLength": 1, "maxLength": 512},
+              "artist": {"type": "string", "maxLength": 512},
+              "album": {"type": "string", "maxLength": 512},
+              "editable": {"type": "boolean"},
+              "isPublic": {"type": "boolean"}
+            },
+            "required": ["id", "kind", "name", "artist", "album", "editable", "isPublic"],
+            "additionalProperties": false
+          },
+          "revision": {"type": "string", "maxLength": 64},
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type": "string", "minLength": 1, "maxLength": 64},
+                "kind": {"type": "string", "enum": ["song", "album", "video"]},
+                "name": {"type": "string", "minLength": 1, "maxLength": 512},
+                "artist": {"type": "string", "maxLength": 512},
+                "album": {"type": "string", "maxLength": 512},
+                "editable": {"type": "boolean"},
+                "isPublic": {"type": "boolean"}
+              },
+              "required": ["id", "kind", "name", "artist", "album", "editable", "isPublic"],
+              "additionalProperties": false
+            },
+            "maxItems": 25
+          },
+          "hasMore": {"type": "boolean"},
+          "next": {"type": "integer", "minimum": 0, "maximum": 10025}
+        },
+        "required": ["item", "revision", "items", "hasMore", "next"],
+        "additionalProperties": false
+      },
+      "effects": ["read", "outbound"],
+      "resources": ["apple"],
+      "availability": ["view"],
+      "execution": {"adapter": "host", "capability": "apple", "version": 1, "profile": {"id": "apple.music"}, "action": "read"}
+    },
+    {
+      "id": "open",
+      "name": "Show selected item in Music",
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "maxLength": 64},
+          "selectedName": {"type": "string", "minLength": 1, "maxLength": 512}
+        },
+        "required": ["id", "selectedName"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {"opened": {"type": "boolean", "enum": [true]}},
+        "required": ["opened"],
+        "additionalProperties": false
+      },
+      "effects": ["execute", "outbound"],
+      "resources": ["apple"],
+      "availability": ["view"],
+      "execution": {"adapter": "host", "capability": "apple", "version": 1, "profile": {"id": "apple.music"}, "action": "execute"}
+    },
+    {
+      "id": "createplaylist",
+      "name": "Create a private Apple Music playlist",
+      "input": {
+        "type": "object",
+        "properties": {"name": {"type": "string", "minLength": 1, "maxLength": 128}},
+        "required": ["name"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "object",
+            "properties": {
+              "id": {"type": "string", "minLength": 1, "maxLength": 64},
+              "kind": {"type": "string", "enum": ["playlist"]},
+              "name": {"type": "string", "minLength": 1, "maxLength": 512},
+              "artist": {"type": "string", "maxLength": 512},
+              "album": {"type": "string", "maxLength": 512},
+              "editable": {"type": "boolean"},
+              "isPublic": {"type": "boolean"}
+            },
+            "required": ["id", "kind", "name", "artist", "album", "editable", "isPublic"],
+            "additionalProperties": false
+          },
+          "verified": {"type": "boolean", "enum": [true]}
+        },
+        "required": ["item", "verified"],
+        "additionalProperties": false
+      },
+      "effects": ["create", "outbound"],
+      "resources": ["apple"],
+      "availability": ["view"],
+      "execution": {"adapter": "host", "capability": "apple", "version": 1, "profile": {"id": "apple.music"}, "action": "create"}
+    },
+    {
+      "id": "append",
+      "name": "Add selected song to Apple Music playlist",
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "maxLength": 64},
+          "selectedName": {"type": "string", "minLength": 1, "maxLength": 512},
+          "revision": {"type": "string", "minLength": 1, "maxLength": 64},
+          "isPublic": {"type": "boolean"},
+          "songID": {"type": "string", "minLength": 1, "maxLength": 64},
+          "songName": {"type": "string", "minLength": 1, "maxLength": 512},
+          "artist": {"type": "string", "maxLength": 512}
+        },
+        "required": ["id", "selectedName", "revision", "isPublic", "songID", "songName", "artist"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "object",
+            "properties": {
+              "id": {"type": "string", "minLength": 1, "maxLength": 64},
+              "kind": {"type": "string", "enum": ["playlist"]},
+              "name": {"type": "string", "minLength": 1, "maxLength": 512},
+              "artist": {"type": "string", "maxLength": 512},
+              "album": {"type": "string", "maxLength": 512},
+              "editable": {"type": "boolean"},
+              "isPublic": {"type": "boolean"}
+            },
+            "required": ["id", "kind", "name", "artist", "album", "editable", "isPublic"],
+            "additionalProperties": false
+          },
+          "verified": {"type": "boolean", "enum": [true]}
+        },
+        "required": ["item", "verified"],
+        "additionalProperties": false
+      },
+      "effects": ["update", "outbound"],
+      "resources": ["apple"],
+      "availability": ["view"],
+      "execution": {"adapter": "host", "capability": "apple", "version": 1, "profile": {"id": "apple.music"}, "action": "update"}
+    }
+  ]
+}
