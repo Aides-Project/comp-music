@@ -8,5 +8,8 @@
   "license": "MIT",
   "connectors": [
     { "id": "music", "name": "Apple Music Library", "entry": "connector/music.json" }
+  ],
+  "views": [
+    { "id": "music", "name": "Music", "entry": "views/music.json", "requires": ["connector:music"] }
   ]
 }

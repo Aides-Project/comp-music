@@ -1,0 +1,72 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.music.name",
+  "accessibility": "@l10n:music.accessibility",
+  "emptyState": "@l10n:ui.music.empty",
+  "errorState": "@l10n:ui.music.unavailable",
+  "state": {
+    "kind": "song", "offset": 0, "query": "", "id": "", "selectedName": "",
+    "name": "", "revision": "", "isPublic": false, "songID": "", "songName": "", "artist": ""
+  },
+  "dataSources": [],
+  "actions": [
+    {
+      "id": "list", "name": "@l10n:ui.music.list", "operation": "list",
+      "input": {"kind": "$state.kind", "offset": "$state.offset"}
+    },
+    {
+      "id": "search", "name": "@l10n:ui.music.search", "operation": "search",
+      "input": {"kind": "$state.kind", "query": "$state.query", "offset": "$state.offset"}
+    },
+    {
+      "id": "get", "name": "@l10n:ui.music.get", "operation": "get",
+      "input": {"id": "$state.id", "offset": "$state.offset"}
+    },
+    {
+      "id": "open", "name": "@l10n:ui.music.open", "operation": "open",
+      "input": {"id": "$state.id", "selectedName": "$state.selectedName"}
+    },
+    {
+      "id": "createplaylist", "name": "@l10n:ui.music.createplaylist", "operation": "createplaylist",
+      "input": {"name": "$state.name"}
+    },
+    {
+      "id": "append", "name": "@l10n:ui.music.append", "operation": "append",
+      "input": {
+        "id": "$state.id", "selectedName": "$state.selectedName", "revision": "$state.revision",
+        "isPublic": "$state.isPublic", "songID": "$state.songID", "songName": "$state.songName", "artist": "$state.artist"
+      }
+    }
+  ],
+  "layout": [
+    {"type": "binding", "title": "@l10n:ui.music.source"},
+    {
+      "type": "form",
+      "children": [
+        {
+          "type": "picker", "id": "kind", "title": "@l10n:ui.music.kind",
+          "options": ["song", "album", "artist", "playlist"],
+          "optionLabels": ["@l10n:ui.music.song", "@l10n:ui.music.album", "@l10n:ui.music.artist", "@l10n:ui.music.playlist"]
+        },
+        {"type": "button", "title": "@l10n:ui.music.list", "action": "list"},
+        {"type": "search", "id": "query", "title": "@l10n:ui.music.query", "action": "search"},
+        {
+          "type": "result", "action": "list", "itemsKey": "items", "fields": ["name", "artist", "album"],
+          "columns": {
+            "name": {"label": "@l10n:music.title"},
+            "artist": {"label": "@l10n:ui.music.artist"},
+            "album": {"label": "@l10n:ui.music.album"}
+          }
+        },
+        {
+          "type": "result", "action": "search", "itemsKey": "items", "fields": ["name", "artist", "album"],
+          "columns": {
+            "name": {"label": "@l10n:music.title"},
+            "artist": {"label": "@l10n:ui.music.artist"},
+            "album": {"label": "@l10n:ui.music.album"}
+          }
+        }
+      ]
+    }
+  ]
+}
