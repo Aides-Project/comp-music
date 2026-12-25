@@ -2,12 +2,20 @@
 
 ## Unreleased
 
-- Explain the MusicKit build, subscription, Sync Library and regional availability requirements in English and Simplified Chinese. Guide users through a permission check or an unconfirmed change on the selected Mac.
-- Match the native playlist checks in the connector. A verified write must target an editable playlist, and a newly created playlist must be private.
-- Test that the six View operations reject account and storefront overrides, media requests and raw Apple response fields.
+Planned for the first version, 1.0.0.
 
-## 1.0.0
+### Added
 
-- Declare six View-only Apple Music operations for Aides 0.8.1 and later. Limit results to library metadata and verified outcomes.
-- Add a bilingual native View with explicit browsing, selection, detail navigation and playlist review. Keep read-only access separate from opening Music and editing playlists.
-- Keep review and cancellation labels in the trusted Aides approval sheet. Check both dictionaries for unused labels.
+- Add an English and Simplified Chinese Music View for browsing a library, selecting items, opening details and reviewing playlist changes.
+- Limit six Apple Music operations to the interactive View in Aides 0.8.1 or later. Keep browsing, searching and viewing details separate from opening Music, creating a playlist and adding a song.
+
+### Improved
+
+- Explain the MusicKit build, subscription, Sync Library and regional requirements in both languages. Guide users through permission checks and unconfirmed changes on the selected Mac.
+- Check both language dictionaries for unused labels.
+
+### Security
+
+- Keep review and cancellation controls in the trusted Aides approval sheet.
+- Return only library metadata and verified outcomes. A playlist change must target an editable playlist, and the selected Mac must confirm that a new playlist is private.
+- Test that all six operations reject account and storefront overrides, media requests and raw Apple response fields.

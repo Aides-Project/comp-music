@@ -1,30 +1,94 @@
 # Music
 
-Music connects to the Apple Music library on a Mac you choose. The component handles metadata only. It does not play, download or distribute music.
+## Overview
 
-## Connect a library
+Music is an unreleased Aides component for browsing an Apple Music library
+and reviewing playlist changes on a Mac you choose. It handles metadata only.
+It cannot play, download or distribute music.
 
-1. Use Aides 0.8.1 or later with Apple host capability v1 on the client and server. Install Music from the signed Aides catalog. The selected Mac also needs a signed build of Aides with [MusicKit](https://developer.apple.com/help/account/services/musickit/) enabled. The component alone cannot enable it.
-2. Check [Apple Music availability in your country or region](https://support.apple.com/en-us/118205). On the selected Mac, sign in to Music with an active Apple Music subscription and check **Music → Settings → General → [Sync Library](https://support.apple.com/en-us/118285)**. Aides needs both the subscription and a synced library, even for browsing. Local files or iTunes Match alone do not qualify.
-3. Add Music to an Area. Choose the Mac for **Apple Music Library**. Allow **List items** or **Search** to find entries, then **View details** to inspect them. Leave **Open**, **Create a playlist** and **Append items** off for read-only access.
-4. Choosing the source lets Aides check access. Respond to the system prompt on the selected Mac, even when working from a paired device. Credentials stay with the host app on that Mac. Never paste passwords, tokens or developer keys into the component.
+## Features
 
-Opening the View sends no query. Browse songs, albums, artists or playlists, or search within one category. The selected Mac sends the request, including any search term, to Apple Music. The workspace returns a limited set of metadata to the View. Choose a result to inspect its details. An artist can lead to albums, and albums and playlists can show their entries. Use **Show in Music** with separate approval to locate an item on that Mac when a safe detail link is available. Music videos are metadata only.
+- Browse or search songs, albums, artists and playlists. Opening the View
+  sends no library query.
+- Follow an artist to their albums or inspect the entries in an album or
+  playlist. Music videos appear as metadata only.
+- Use **Show in Music** to locate a selected item on the Mac when a safe
+  detail link is available.
+- Create an empty private playlist or add one song to an editable playlist.
+  Each change requires review. Music cannot remove entries, overwrite a
+  playlist or change its visibility.
 
-## Review a playlist change
+## Getting started
 
-- Grant creation separately. Review the proposed name before approving a new empty private playlist.
-- Grant **Append items** separately alongside **View details** and either **List items** or **Search**. Select one song and inspect the destination playlist. It must be editable and have a current revision. Review the song, artist, playlist and visibility before approving the addition. A playlist can be public. People who have access may see the change.
-- The target verifies the result against the library. Read the playlist again before another change. A playlist stays read-only if the Mac cannot verify its visibility, edit access or full track order. This includes playlists with more than 250 entries. No operation removes entries, overwrites playlists or changes visibility.
+Music has no signed Aides catalog listing yet. These steps describe a
+development workspace with Music already configured.
 
-## Recover safely
+1. On the selected Mac, sign in to Music and check **Music → Settings →
+   General → Sync Library**.
+2. Add Music to an Area. Choose the Mac for **Apple Music Library**. Allow
+   **List items** or **Search** to find entries and **View details** to
+   inspect them.
+3. Answer the system prompt on the selected Mac, even when you use a paired
+   device. Credentials stay with the host app on that Mac. Never paste
+   passwords, tokens or developer keys into the component.
+4. In the Music View, choose a category and select **Browse library** or
+   enter a search term. Select a result and choose **Show details**.
 
-- **Access denied or revoked.** Check Area permissions and sign-in on the selected Mac. Review or revoke Aides access in [System Settings → Privacy & Security → Media & Apple Music](https://support.apple.com/guide/mac-help/mchl211c911f/mac). After restoring access or switching accounts, choose the source again.
-- **Unavailable.** Check the selected Mac and its network, build, subscription and library settings. Service availability can vary by region. This message alone cannot establish which condition failed.
-- **Expired or changed.** Refresh the library and select the exact item again. Never resolve a conflict by choosing a namesake.
-- **Unconfirmed change.** Apple Music may take time to reflect a change. Check the receipt and library before considering another write. Aides does not automatically repeat the request.
+## Examples
 
-The component has no account store, dataset, scripts, background tasks, chat or model operations. Item references are temporary and scoped to the authorized source and session. Unbinding or uninstalling Music does not remove your Apple Music playlists.
+- **Check an album.** Choose **Artist**, search for an artist in your
+  library, then open an album to see its track list. You can do this with
+  read-only access.
+- **Start a playlist.** Enter “Evening walk” as the playlist name. Choose
+  **Create playlist** and check the name in the Aides approval sheet before
+  approving the empty private playlist.
+- **Add a song.** Select a song, then inspect the destination playlist.
+  Choose **Add to playlist** and check the song, artist, destination and
+  visibility. Anyone with access to a public playlist may see the change.
+  After approval the selected Mac checks the result against the library.
+  Read the playlist again before making another change.
+
+## Requirements
+
+- Aides 0.8.1 or later with Apple host capability v1 on the client and
+  server. The selected Mac needs a signed build of Aides with
+  [MusicKit](https://developer.apple.com/help/account/services/musickit/)
+  enabled. The component alone cannot enable MusicKit.
+- An online Mac in a [supported country or region](https://support.apple.com/en-us/118205)
+  with an active Apple Music subscription and [Sync Library](https://support.apple.com/en-us/118285)
+  enabled, even for browsing. Local files or iTunes Match alone do not qualify.
+- To add a song, the Mac must verify the playlist’s current revision,
+  visibility, edit access and full track order. Playlists with more than
+  250 entries remain read-only.
+
+## Permissions
+
+Only the interactive View can use the selected library. The Mac sends
+requests, including any search term, to Apple Music. The workspace returns
+limited metadata to the View. Item references expire and apply only to
+that source and session. Music has no account store, dataset, scripts,
+background tasks, chat or model operations. Disconnecting or uninstalling
+the component leaves your Apple Music playlists intact.
+
+For read-only use, leave **Open**, **Create a playlist** and **Append items**
+off. Opening an item in Music requires separate approval. Grant playlist
+creation and appending independently. Appending also needs **View details**
+and either **List items** or **Search**.
+
+### Recover safely
+
+- **Access denied or revoked.** Check Area permissions and sign-in on the
+  selected Mac. Review or revoke Aides access in
+  [System Settings → Privacy & Security → Media & Apple Music](https://support.apple.com/guide/mac-help/mchl211c911f/mac).
+  After restoring access or changing accounts, choose the source again.
+- **Unavailable.** Check the selected Mac, network, build, region,
+  subscription and library settings. The message alone cannot identify
+  which requirement failed.
+- **Expired or changed.** Refresh the library and select the exact item
+  again. Never resolve a conflict by choosing a namesake.
+- **Unconfirmed change.** Apple Music may take time to reflect a change.
+  Check the receipt and library before trying again. Aides does not
+  automatically repeat the request.
 
 ## Development
 
@@ -41,4 +105,17 @@ node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 unzip -t dist/*.zip
 ~~~
 
-Use synthetic metadata only. Keep fixtures and development tools outside the runtime directory. Development ZIPs can be installed only in a disposable debug workspace. Production installation requires the signed Aides catalog.
+Use synthetic metadata only. Keep fixtures and development tools outside
+the runtime directory. Install development ZIPs only in a disposable debug
+workspace. Production installation requires the signed Aides catalog.
+GitHub Releases are for release notes only.
+
+## Contributing
+
+Follow the [contribution guide](CONTRIBUTING.md) and the
+[development checklist](AGENTS.md). Update the [changelog](CHANGELOG.md)
+and synthetic tests when behavior changes.
+
+## License
+
+[MIT](LICENSE). Retain the copyright and permission notice in copies.
