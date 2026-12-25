@@ -7,7 +7,7 @@ Planned for the first version, 1.0.0.
 ### Added
 
 - Add an English and Simplified Chinese Music View for browsing a library, selecting items, opening details and reviewing playlist changes.
-- Limit six Apple Music operations to the interactive View in Aides 0.8.1 or later. Keep browsing, searching and viewing details separate from opening Music, creating a playlist and adding a song.
+- Limit six Apple Music operations to the interactive View. Keep browsing, searching and viewing details separate from opening Music, creating a playlist and adding a song.
 
 ### Improved
 
