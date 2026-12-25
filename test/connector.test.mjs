@@ -82,3 +82,37 @@ test('Packaging fails closed for broader callers, unreviewed routes and incompat
   writeFileSync(join(dir, 'component/component.json'), JSON.stringify({...manifest, minAidesVersion:'0.8.0'}))
   assert.equal(run(['package'], 1).code, 'version')
 })
+
+test('Playlist receipts require an editable target and a private creation', () => {
+  const playlist = id => operations[id].output.properties.item.properties
+  assert.deepEqual(playlist('createplaylist').isPublic.enum, [false])
+  assert.deepEqual(playlist('createplaylist').editable.enum, [true])
+  assert.deepEqual(playlist('append').editable.enum, [true])
+  assert.ok(cases.some(c => c.operation === 'append' && c.expect === 'accept' &&
+    c.input.isPublic && c.output.item.isPublic && c.input.id === c.output.item.id))
+})
+
+test('No operation accepts an account, storefront, media request or raw Apple response', t => {
+  const {dir, run} = project(t, runtime)
+  const rejected = []
+  for (const id of Object.keys(operations)) {
+    const sample = cases.find(c => c.operation === id && c.expect === 'accept')
+    for (const key of ['accountID', 'musicUserToken', 'developerToken', 'storefront', 'region',
+      'play', 'download', 'url', 'playlistURL', 'playParams', 'previews', 'artwork', 'lyrics', 'audio']) {
+      for (const field of ['input', 'output']) {
+        const invalid = structuredClone(sample)
+        invalid[field][key] = 'unexpected'
+        rejected.push({...invalid, expect:'deny'})
+      }
+      for (const field of ['item', 'items']) {
+        if (!sample.output[field]) continue
+        const invalid = structuredClone(sample)
+        const row = field === 'items' ? invalid.output.items[0] : invalid.output.item
+        row[key] = 'unexpected'
+        rejected.push({...invalid, expect:'deny'})
+      }
+    }
+  }
+  writeFileSync(join(dir, 'denied.json'), JSON.stringify(rejected))
+  assert.equal(run(['test', 'component', 'denied.json']).cases, rejected.length)
+})

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Match the native playlist checks in the connector. A verified write must target an editable playlist, and a newly created playlist must be private.
+- Test that the six View operations reject account and storefront overrides, media requests and raw Apple response fields.
+
 ## 1.0.0
 
 - Declare six View-only Apple Music operations for Aides 0.8.1 and later. Limit results to library metadata and verified outcomes.

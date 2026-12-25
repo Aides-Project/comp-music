@@ -195,8 +195,8 @@
               "name": {"type": "string", "minLength": 1, "maxLength": 512},
               "artist": {"type": "string", "maxLength": 512},
               "album": {"type": "string", "maxLength": 512},
-              "editable": {"type": "boolean"},
-              "isPublic": {"type": "boolean"}
+              "editable": {"type": "boolean", "enum": [true]},
+              "isPublic": {"type": "boolean", "enum": [false]}
             },
             "required": ["id", "kind", "name", "artist", "album", "editable", "isPublic"],
             "additionalProperties": false
@@ -239,7 +239,7 @@
               "name": {"type": "string", "minLength": 1, "maxLength": 512},
               "artist": {"type": "string", "maxLength": 512},
               "album": {"type": "string", "maxLength": 512},
-              "editable": {"type": "boolean"},
+              "editable": {"type": "boolean", "enum": [true]},
               "isPublic": {"type": "boolean"}
             },
             "required": ["id", "kind", "name", "artist", "album", "editable", "isPublic"],
