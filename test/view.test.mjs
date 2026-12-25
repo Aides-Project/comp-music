@@ -89,3 +89,24 @@ test('The verified archive contains only the connector, View and bilingual metad
   assert.equal(verified.version, manifest.version)
   assert.deepEqual(verified.locales, run(['locales']).locales)
 })
+
+test('Library access, service availability and a delayed write have distinct recovery paths', () => {
+  assert.equal(manifest.description, en['component.description'])
+  assert.equal(page.emptyState, '@l10n:ui.music.empty')
+  assert.equal(page.errorState, '@l10n:ui.music.unavailable')
+  for (const [table, subscription, sync, region, media, audio, receipt, delay] of [
+    [en, 'subscription', 'Sync Library', 'region', 'Media & Apple Music', 'without playing or downloading audio', 'receipt', 'take time'],
+    [zh, '订阅', '同步资料库', '地区', '媒体与 Apple Music', '不播放或下载音频', '回执', '延迟']
+  ]) {
+    for (const key of ['component.description', 'ui.music.unavailable']) {
+      for (const term of ['MusicKit', 'Apple Music', subscription, sync]) {
+        assert.ok(table[key].includes(term), key + ' must mention ' + term)
+      }
+    }
+    assert.ok(table['ui.music.unavailable'].includes(region))
+    assert.ok(table['ui.music.denied'].includes(media))
+    assert.ok(table['ui.music.empty'].includes(audio))
+    assert.ok(table['ui.music.unknown'].includes(receipt))
+    assert.ok(table['ui.music.unknown'].includes(delay))
+  }
+})

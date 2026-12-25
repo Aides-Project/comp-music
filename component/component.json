@@ -4,7 +4,7 @@
   "name": "Music",
   "version": "1.0.0",
   "minAidesVersion": "0.8.1",
-  "description": "Browse your Apple Music library and review changes to your playlists.",
+  "description": "Browse Apple Music metadata and review playlist changes. Requires a MusicKit-enabled build of Aides, an Apple Music subscription and Sync Library.",
   "license": "MIT",
   "connectors": [
     { "id": "music", "name": "Apple Music Library", "entry": "connector/music.json" }

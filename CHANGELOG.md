@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Explain the MusicKit build, subscription, Sync Library and regional availability requirements in English and Simplified Chinese. Guide users through a permission check or an unconfirmed change on the selected Mac.
 - Match the native playlist checks in the connector. A verified write must target an editable playlist, and a newly created playlist must be private.
 - Test that the six View operations reject account and storefront overrides, media requests and raw Apple response fields.
 
