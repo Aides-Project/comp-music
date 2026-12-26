@@ -8,6 +8,7 @@
     "kind": "song", "offset": 0, "query": "", "id": "", "selectedName": "",
     "name": "", "revision": "", "isPublic": false, "songID": "", "songName": "", "artist": ""
   },
+  "chat": [{"mode": "entry"}],
   "dataSources": [],
   "actions": [
     {

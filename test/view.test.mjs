@@ -38,6 +38,36 @@ test('Opening the page never reads the library. Only category and search are edi
   })
 })
 
+test('Chat offers only the Music View shortcut, without results, bindings or actions', t => {
+  assert.deepEqual(page.chat, [{mode:'entry'}])
+  assert.equal(page.title, '@l10n:view.music.name')
+  assert.equal(en['view.music.name'], 'Music')
+  assert.equal(zh['view.music.name'], '音乐')
+  assert.match(en['ui.music.empty'], /stay out of chat/)
+  assert.match(zh['ui.music.empty'], /不会发到聊天/)
+  const {dir,run} = project(t, runtime)
+  const path = join(dir, 'component', manifest.views[0].entry)
+  for (const added of [
+    {operation:'list'}, {fields:['items.name']}, {binding:'another-library'},
+    {action:'open'}, {action:'createplaylist'}, {action:'append'}, {onOpen:'search'}
+  ]) {
+    writeFileSync(path, JSON.stringify({...page, chat:[{mode:'entry', ...added}]}))
+    assert.match(run(['package'], 1).field, /^views\/music\.json#\/chat\/0/)
+  }
+  for (const mode of ['summary','temporary']) {
+    const card = {mode,connector:'music',operation:'list',layout:'list',fields:['items.name']}
+    writeFileSync(path, JSON.stringify({...page, chat:[card]}))
+    const failure = run(['package'], 1)
+    assert.equal(failure.code, 'dependency')
+    assert.equal(failure.field, 'views/music.json#/chat/0/operation')
+  }
+  writeFileSync(path, JSON.stringify(page))
+  writeFileSync(join(dir,'component/component.json'), JSON.stringify({...manifest,minAidesVersion:'0.8.2'}))
+  const incompatible = run(['package'], 1)
+  assert.equal(incompatible.code, 'version')
+  assert.equal(incompatible.field, 'views/music.json#/chat')
+})
+
 test('The native panel can submit exactly one selection with no display labels or hidden overrides', () => {
   assert.deepEqual(page.actions.map(action => action.id).sort(), Object.keys(fields).sort())
   for (const {id,operation,input,name} of page.actions) {

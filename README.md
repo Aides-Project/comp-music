@@ -12,6 +12,10 @@ It cannot play, download or distribute music.
 
 ## Features
 
+- From a chat in the same Area, choose **+ → Open a component…**. Find
+  **Music** and select **Open in component**. This shortcut opens the
+  authorized View. It does not fetch tracks, start playback, change
+  playlists or send library data to chat.
 - Browse or search songs, albums, artists and playlists. Opening the View
   sends no library query.
 - Follow an artist to their albums or inspect the entries in an album or
@@ -54,8 +58,9 @@ and a signed host that supports MusicKit.
 
 ## Requirements
 
-- The package requires Aides 0.8.1 or later and Apple host capability v1
-  on both the client and server. The selected Mac also needs a signed build of Aides with
+- The 1.1.0 candidate requires Aides 0.8.3 or later with Apple v1 and
+  chat summary v1 support on both the client and server. The selected Mac
+  also needs a signed build of Aides with
   [MusicKit](https://developer.apple.com/help/account/services/musickit/)
   enabled. The component alone cannot enable MusicKit.
 - An online Mac in a [supported country or region](https://support.apple.com/en-us/118205)
@@ -71,8 +76,8 @@ Only the interactive View can use the selected library. The Mac sends
 requests, including any search term, to Apple Music. The workspace returns
 limited metadata to the View. Item references expire and apply only to
 that source and session. Music has no account store, dataset, scripts,
-background tasks, chat or model operations. Disconnecting or uninstalling
-the component leaves your Apple Music playlists intact.
+background tasks or model operations. Chat provides navigation only.
+Disconnecting or uninstalling the component leaves your Apple Music playlists intact.
 
 For read-only use, leave **Open**, **Create a playlist** and **Append items**
 off. Opening an item in Music requires separate approval. Grant playlist
@@ -96,14 +101,16 @@ and either **List items** or **Search**.
 
 ## Development
 
-Use Node.js 24.12 or later. Run these checks in a clean checkout.
+Use Node.js 24.12 or later. The current workflow pin predates the chat
+declaration. For this candidate, point `AIDES_COMPONENT_CLI` at the
+reviewed chat-capable tools checkout before running the checks below.
+Use the pinned checkout for release checks once that pin supports
+`chatSummary:1`.
 
 ~~~sh
-git clone https://github.com/Aides-Project/components.git .aides-tools
-git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
-export AIDES_COMPONENT_CLI="$PWD/.aides-tools/cli/index.mts"
+export AIDES_COMPONENT_CLI="${AIDES_COMPONENT_CLI:-$PWD/../components/cli/index.mts}"
 node "$AIDES_COMPONENT_CLI" publication check
-node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
+node "$AIDES_COMPONENT_CLI" publication check --version 1.1.0
 for step in inspect validate locales test package; do node "$AIDES_COMPONENT_CLI" "$step"; done
 node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
 node --test 'test/**/*.test.{js,mjs,cjs,ts,mts,cts}'

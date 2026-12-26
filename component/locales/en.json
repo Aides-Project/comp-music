@@ -24,7 +24,7 @@
   "ui.music.next": "Next",
   "ui.music.back": "Back",
   "ui.music.noItems": "No entries found.",
-  "ui.music.empty": "Choose a category, then browse or search your library. Aides reads metadata without playing or downloading audio.",
+  "ui.music.empty": "Choose a category, then browse or search. Aides reads library metadata only in this view, without playing or downloading audio. Results stay out of chat.",
   "ui.music.unavailable": "Check the network, MusicKit support in Aides, your Apple Music subscription and Sync Library on the selected Mac. Availability varies by country or region.",
   "ui.music.denied": "Check the actions allowed in this Area. On the selected Mac, check your account in Music and review Aides access in System Settings → Privacy & Security → Media & Apple Music. Then choose the source again.",
   "ui.music.expired": "This selection expired. Refresh the library and select again.",

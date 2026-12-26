@@ -13,7 +13,7 @@ const fixtures = new URL('./fixtures/contracts.json', import.meta.url)
 
 test('Every action requires its own Apple Music grant and an interactive View caller', t => {
   assert.equal(manifest.id, 'music')
-  assert.equal(manifest.minAidesVersion, '0.8.1')
+  assert.equal(manifest.minAidesVersion, '0.8.3')
   assert.deepEqual(Object.keys(connector).sort(), ['operations', 'resources'])
   assert.deepEqual(connector.resources, [{id:'apple', type:'resource'}])
   const matrix = JSON.parse(readFileSync(join(dirname(cli), '../specifications/v1/apple-routes.json')))
@@ -34,7 +34,7 @@ test('Every action requires its own Apple Music grant and an interactive View ca
     }
   }
   const {run} = project(t, runtime)
-  assert.deepEqual(run(['inspect']).hostRequirements, {apple:1})
+  assert.deepEqual(run(['inspect']).hostRequirements, {apple:1, chatSummary:1})
   assert.equal(run(['test', 'component', fixtures.pathname]).cases, cases.length)
 })
 

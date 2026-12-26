@@ -2,6 +2,17 @@
 
 **Release pending.** The public Aides build lacks MusicKit support. Music has no signed catalog entry.
 
+## 1.1.0
+
+### Added
+
+- Open the authorized Music View from chat in the same Area. The shortcut never reads tracks, plays music or changes a playlist.
+- Keep library metadata in the View. The English and Simplified Chinese empty states explain this boundary.
+
+### Upgrade
+
+- Require Aides 0.8.3 or later with chat summary v1 and Apple v1 support. MusicKit, subscription and system permission requirements still apply.
+
 ## 1.0.0
 
 ### Added

@@ -24,7 +24,7 @@
   "ui.music.next": "下一页",
   "ui.music.back": "返回",
   "ui.music.noItems": "没有找到条目。",
-  "ui.music.empty": "选择类别后，浏览或搜索资料库。Aides 仅读取元数据，不播放或下载音频。",
+  "ui.music.empty": "请选择类别，再浏览或搜索。Aides 只在此视图中读取资料库元数据，不播放或下载音频。结果不会发到聊天中。",
   "ui.music.unavailable": "请检查所选 Mac 的网络、Aides 是否支持 MusicKit、Apple Music 订阅和“同步资料库”设置。服务可用性因国家或地区而异。",
   "ui.music.denied": "请检查当前领域允许的操作，在所选 Mac 的“音乐”中确认登录状态，并在“系统设置 → 隐私与安全性 → 媒体与 Apple Music”中检查权限，然后重新选择来源。",
   "ui.music.expired": "选择已失效，请刷新资料库并重新选择。",
