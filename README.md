@@ -101,11 +101,7 @@ and either **List items** or **Search**.
 
 ## Development
 
-Use Node.js 24.12 or later. The current workflow pin predates the chat
-declaration. For this candidate, point `AIDES_COMPONENT_CLI` at the
-reviewed chat-capable tools checkout before running the checks below.
-Use the pinned checkout for release checks once that pin supports
-`chatSummary:1`.
+Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in that checkout.
 
 ~~~sh
 export AIDES_COMPONENT_CLI="${AIDES_COMPONENT_CLI:-$PWD/../components/cli/index.mts}"
