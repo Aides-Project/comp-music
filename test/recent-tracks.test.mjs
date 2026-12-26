@@ -90,3 +90,14 @@ test('Switching accounts or revoking a binding discards late results and paginat
     assert.equal((await api.read({...first, binding: active})).recorded.length, 1)
   }
 })
+
+test('Installed Music cannot expose a history source or any replay fixture', async t => {
+  const {project} = await import('./tools.mjs')
+  const {execFileSync} = await import('node:child_process')
+  const {dir, run} = project(t, new URL('../component/', import.meta.url))
+  const {filename} = run(['package'])
+  const archive = 'dist/' + filename
+  run(['verify', archive, archive + '.sha256'])
+  const contents = execFileSync('unzip', ['-p', archive], {cwd: dir, encoding: 'utf8'})
+  assert.doesNotMatch(contents, /last[.\s_-]?fm|recenttracks|scrobble|X04 sample|Synthetic artist|fixture-1/i)
+})
