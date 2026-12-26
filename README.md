@@ -114,6 +114,15 @@ node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 unzip -t dist/*.zip
 ~~~
 
+The [recent tracks contract](test/recent-tracks.mts) is a development
+experiment with synthetic data only. Run `node --test test/recent-tracks.test.mjs`
+with the CLI set as above. Each run uses a disposable binding, a UTC range
+and a page number. Changing the binding discards the scan. A live status
+never counts as a recorded play. Last.fm is unavailable. The archive has no
+such connection, credentials or history interface. Do not supply an API key
+or use real listening data. Commercial use, display, retention, model use
+and distribution still require review.
+
 Use synthetic metadata only. Keep fixtures and development tools outside
 the runtime directory. Install development ZIPs only in a disposable debug
 workspace. Production installation requires the signed Aides catalog.
