@@ -50,7 +50,7 @@
 
 ## 开发 {#development}
 
-工作流已固定到支持聊天声明的工具版本。验证候选包时使用 Node.js 24.12 或更高版本，将 `AIDES_COMPONENT_CLI` 指向已审查且支持 `chatSummary:1` 的工具检出目录中的 CLI。使用同一版本复核发布条件。请按[英文开发说明](README.md#development)检查文档、清单、翻译和合成测试，打包并校验归档。只使用合成元数据，将测试数据和开发工具放在运行目录之外。
+使用 Node.js 24.12 或更高版本，将 `AIDES_COMPONENT_CLI` 指向[工作流固定的工具提交](.github/workflows/check.yml)中的 `cli/index.mts` 绝对路径。用同一版本验证归档和发布条件。最近播放记录测试仅在包外运行。请按[英文开发说明](README.md#development)检查文档、清单、翻译和合成测试，打包并校验归档。只使用合成元数据，将测试数据和开发工具放在运行目录之外。
 
 [近期收听测试契约](test/recent-tracks.mts)仅使用合成数据。按上文配置 CLI 后运行 `node --test test/recent-tracks.test.mjs`。测试使用一次性绑定、UTC 时间窗与页码。更换绑定时丢弃此前的分页状态，正在播放的曲目不计入已记录次数。Last.fm 尚未开放，安装包没有该服务的连接、凭据或历史记录入口。请勿提供密钥或真实记录。商业使用、展示、保存、模型处理和发行条件仍待核实。
 
