@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+**Release pending.** The public Aides build lacks MusicKit support. Music has no signed catalog entry.
 
-Planned for the first version, 1.0.0.
+## 1.0.0
 
 ### Added
 

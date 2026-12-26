@@ -2,8 +2,12 @@
 
 ## Overview
 
-Music is an unreleased Aides component for browsing an Apple Music library
-and reviewing playlist changes on a Mac you choose. It handles metadata only.
+**Release pending.** Music has no entry in the signed catalog. The public
+Aides 0.8.1 build (19) has no MusicKit support, so it cannot browse your
+library or change playlists, even with an active Apple Music subscription.
+
+The following guide describes the component in a test workspace with a
+MusicKit-enabled host. Music handles library metadata on a Mac you choose.
 It cannot play, download or distribute music.
 
 ## Features
@@ -20,8 +24,8 @@ It cannot play, download or distribute music.
 
 ## Getting started
 
-Music has no signed Aides catalog listing yet. These steps describe a
-development workspace with Music already configured.
+Use these steps only in an authorized test workspace with Music configured
+and a signed host that supports MusicKit.
 
 1. On the selected Mac, sign in to Music and check **Music → Settings →
    General → Sync Library**.
@@ -50,8 +54,8 @@ development workspace with Music already configured.
 
 ## Requirements
 
-- Aides 0.8.1 or later with Apple host capability v1 on the client and
-  server. The selected Mac needs a signed build of Aides with
+- The package requires Aides 0.8.1 or later and Apple host capability v1
+  on both the client and server. The selected Mac also needs a signed build of Aides with
   [MusicKit](https://developer.apple.com/help/account/services/musickit/)
   enabled. The component alone cannot enable MusicKit.
 - An online Mac in a [supported country or region](https://support.apple.com/en-us/118205)
@@ -98,6 +102,8 @@ Use Node.js 24.12 or later. Run these checks in a clean checkout.
 git clone https://github.com/Aides-Project/components.git .aides-tools
 git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
 export AIDES_COMPONENT_CLI="$PWD/.aides-tools/cli/index.mts"
+node "$AIDES_COMPONENT_CLI" publication check
+node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
 for step in inspect validate locales test package; do node "$AIDES_COMPONENT_CLI" "$step"; done
 node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
 node --test 'test/**/*.test.{js,mjs,cjs,ts,mts,cts}'
