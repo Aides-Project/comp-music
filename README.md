@@ -101,10 +101,10 @@ and either **List items** or **Search**.
 
 ## Development
 
-Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in that checkout.
+Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in that checkout. Use the same revision for package and publication checks. The recent tracks tests run outside the package.
 
 ~~~sh
-export AIDES_COMPONENT_CLI="${AIDES_COMPONENT_CLI:-$PWD/../components/cli/index.mts}"
+export AIDES_COMPONENT_CLI="${AIDES_COMPONENT_CLI:?Set the absolute path to the workflow CLI}"
 node "$AIDES_COMPONENT_CLI" publication check
 node "$AIDES_COMPONENT_CLI" publication check --version 1.1.0
 for step in inspect validate locales test package; do node "$AIDES_COMPONENT_CLI" "$step"; done
